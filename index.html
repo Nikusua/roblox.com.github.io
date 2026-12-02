@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlockForge — Регистрация</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #12151c 0%, #1e2433 100%);
+      color: #f4f6fb;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: #181c26;
+      border-bottom: 1px solid #2b3245;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      background: #ffffff;
+      color: #12151c;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      transform: rotate(-8deg);
+    }
+
+    .badge {
+      font-size: 12px;
+      background: #283044;
+      color: #9fb0d4;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #1b202c;
+      border: 1px solid #2d354a;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #9aa5be;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: #b7c2d9;
+      margin-bottom: 6px;
+    }
+
+    .dob-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: 8px;
+    }
+
+    select,
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #333c54;
+      background: #121620;
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    select:focus,
+    input:focus {
+      border-color: #4f8cff;
+    }
+
+    .gender-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .gender-btn {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #333c54;
+      background: #121620;
+      color: #cbd5e1;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .gender-btn.active {
+      border-color: #4f8cff;
+      background: rgba(79, 140, 255, 0.16);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #12151c;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .submit-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .prank-result {
+      display: none;
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 10px;
+      background: #131824;
+      border: 1px dashed #4f8cff;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .prank-result.show {
+      display: block;
+    }
+
+    .prank-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #7ab0ff;
+      margin-bottom: 8px;
+    }
+
+    .saved-box {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      background: #0d1018;
+      color: #cbd5e1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .reset-btn {
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #3b4663;
+      background: transparent;
+      color: #9fb0d4;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      color: #ffffff;
+      border-color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-icon">B</div>
+      <span>BLOCKFORGE</span>
+    </div>
+    <span class="badge">Локальный пранк-режим</span>
+  </header>
+
+  <main>
+    <section class="card">
+      <h1>Создать аккаунт</h1>
+      <p class="subtitle">Введи данные как обычно — переход на профиль отключён</p>
+
+      <form id="signupForm">
+        <div class="field-group">
+          <label>Дата рождения</label>
+          <div class="dob-row">
+            <select id="day" aria-label="День"></select>
+            <select id="month" aria-label="Месяц">
+              <option value="Январь">Январь</option>
+              <option value="Февраль">Февраль</option>
+              <option value="Март">Март</option>
+              <option value="Апрель">Апрель</option>
+              <option value="Май">Май</option>
+              <option value="Июнь">Июнь</option>
+              <option value="Июль">Июль</option>
+              <option value="Август">Август</option>
+              <option value="Сентябрь">Сентябрь</option>
+              <option value="Октябрь">Октябрь</option>
+              <option value="Ноябрь">Ноябрь</option>
+              <option value="Декабрь">Декабрь</option>
+            </select>
+            <select id="year" aria-label="Год"></select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="username">Имя пользователя</label>
+          <input
+            id="username"
+            type="text"
+            placeholder="Не менее 3 символов"
+            minlength="3"
+            required
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="password">Пароль</label>
+          <input
+            id="password"
+            type="password"
+            placeholder="Не менее 8 символов"
+            minlength="8"
+            required
+          />
+        </div>
+
+        <div class="field-group">
+          <label>Пол (необязательно)</label>
+          <div class="gender-row">
+            <button type="button" class="gender-btn" data-gender="Мужской">Мужской</button>
+            <button type="button" class="gender-btn" data-gender="Женский">Женский</button>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Зарегистрироваться</button>
+      </form>
+
+      <div id="prankResult" class="prank-result" aria-live="polite">
+        <div class="prank-title">🎉 Пранк! Аккаунт никуда не отправлен</div>
+        <div>
+          Настоящего редиректа на страницу аккаунта нет
+        </div>
+        <div id="savedData" class="saved-box"></div>
+        <button type="button" id="resetBtn" class="reset-btn">Очист
